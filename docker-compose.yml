@@ -1,0 +1,13 @@
+services:
+  udbs:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - udbs_data:/srv/udbs/data
+    environment:
+      UDBS_META_DATABASE_URL: sqlite:////srv/udbs/data/udbs.db
+volumes:
+  udbs_data:
